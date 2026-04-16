@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IQ・EQ テスト</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;--bg2:#f5f5f3;--bg3:#eeede9;
+  --text:#1a1a18;--text2:#6b6b66;--text3:#9a9a94;
+  --border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22);
+  --iq:#2563a8;--iq-bg:#eef3fb;--iq-border:rgba(37,99,168,0.25);
+  --eq:#7c5cbf;--eq-bg:#f2eefb;--eq-border:rgba(124,92,191,0.3);
+  --radius:10px;--radius-lg:14px;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#1c1c1a;--bg2:#252522;--bg3:#2e2e2b;
+  --text:#f0f0ec;--text2:#a0a09a;--text3:#686862;
+  --border:rgba(255,255,255,0.1);--border2:rgba(255,255,255,0.2);
+  --iq:#7aaaff;--iq-bg:rgba(37,99,168,0.15);--iq-border:rgba(122,170,255,0.35);
+  --eq:#a98be0;--eq-bg:rgba(124,92,191,0.15);--eq-border:rgba(169,139,224,0.4);
+}}
+body{background:var(--bg3);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.wrap{width:100%;max-width:480px;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ヘッダー */
+.hero{text-align:center;margin-bottom:28px}
+.logo{width:72px;height:72px;border-radius:50%;background:var(--bg);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:30px}
+.hero h1{font-size:26px;font-weight:700;margin-bottom:8px}
+.hero p{font-size:14px;color:var(--text2);line-height:1.75}
+
+/* カード */
+.card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:28px 24px;margin-bottom:12px}
+
+/* 名前入力 */
+.name-label{font-size:13px;font-weight:500;color:var(--text2);margin-bottom:8px;display:block}
+.name-input{width:100%;padding:14px 16px;border:0.5px solid var(--border2);border-radius:var(--radius);font-size:16px;background:var(--bg2);color:var(--text);font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s}
+.name-input:focus{border-color:var(--eq);box-shadow:0 0 0 3px var(--eq-bg)}
+.name-input::placeholder{color:var(--text3)}
+.name-error{font-size:12px;color:#c0392b;margin-top:6px;display:none}
+
+/* テスト選択 */
+.test-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+
+.test-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px 16px;border-radius:var(--radius-lg);border:0.5px solid var(--border);background:var(--bg2);cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s,transform .1s;text-decoration:none}
+.test-btn:hover{transform:translateY(-2px)}
+.test-btn:active{transform:scale(.97)}
+
+.test-btn.iq{border-color:var(--iq-border);background:var(--iq-bg)}
+.test-btn.iq:hover{background:var(--iq-bg);border-color:var(--iq)}
+.test-btn.eq{border-color:var(--eq-border);background:var(--eq-bg)}
+.test-btn.eq:hover{background:var(--eq-bg);border-color:var(--eq)}
+
+.test-icon{font-size:32px;line-height:1}
+.test-label{font-size:18px;font-weight:700}
+.test-label.iq{color:var(--iq)}
+.test-label.eq{color:var(--eq)}
+.test-desc{font-size:11px;color:var(--text2);text-align:center;line-height:1.5}
+.test-meta{font-size:11px;color:var(--text3);padding:3px 10px;border-radius:100px;background:var(--bg);border:0.5px solid var(--border)}
+.test-meta.iq{color:var(--iq);background:var(--iq-bg);border-color:var(--iq-border)}
+.test-meta.eq{color:var(--eq);background:var(--eq-bg);border-color:var(--eq-border)}
+
+.note{font-size:11px;color:var(--text3);text-align:center;line-height:1.7;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="logo">🧠</div>
+    <h1>IQ・EQ テスト</h1>
+    <p>知的能力と感情知性を測定する<br>2種類のテストを用意しています。</p>
+  </div>
+
+  <div class="card">
+    <label class="name-label" for="name-input">まずお名前を入力してください</label>
+    <input class="name-input" id="name-input" type="text" maxlength="30"
+      placeholder="例：山田 太郎" autocomplete="name"
+      oninput="document.getElementById('name-err').style.display='none'">
+    <p id="name-err" class="name-error">名前を入力してから選んでください</p>
+
+    <div class="test-grid">
+      <button class="test-btn iq" onclick="goTo('iq_test.html')">
+        <span class="test-icon">🧮</span>
+        <span class="test-label iq">IQ テスト</span>
+        <span class="test-desc">数列・論理・言語類推<br>空間認識・パターン</span>
+        <span class="test-meta iq">12問 ／ 4択</span>
+      </button>
+      <button class="test-btn eq" onclick="goTo('eq_test.html')">
+        <span class="test-icon">❤️</span>
+        <span class="test-label eq">EQ テスト</span>
+        <span class="test-desc">自己認識・共感力<br>社会的スキルほか</span>
+        <span class="test-meta eq">20問 ／ 4択</span>
+      </button>
+    </div>
+  </div>
+
+  <p class="note">各テストの結果はGoogleスプレッドシートに自動保存されます。<br>このテストは簡易的な目安です。正式な測定は専門機関にご相談ください。</p>
+</div>
+
+<script>
+// 前回の名前を復元
+const saved = localStorage.getItem('test_last_name');
+if(saved) document.getElementById('name-input').value = saved;
+
+function goTo(page){
+  const input = document.getElementById('name-input');
+  const name = input.value.trim();
+  if(!name){
+    const err = document.getElementById('name-err');
+    err.style.display = 'block';
+    input.focus();
+    return;
+  }
+  // 名前をlocalStorageに保存（各テストが読み取る）
+  localStorage.setItem('test_last_name', name);
+  localStorage.setItem('test_player_name', name);
+  // URLパラメーターでも渡す
+  window.location.href = page + '?name=' + encodeURIComponent(name);
+}
+
+// Enterキー対応
+document.getElementById('name-input').addEventListener('keydown', function(e){
+  if(e.key === 'Enter') document.querySelector('.test-btn.iq').focus();
+});
+</script>
+</body>
+</html>
